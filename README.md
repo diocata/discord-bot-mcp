@@ -34,7 +34,7 @@ See [TOOLS.md](TOOLS.md) for every tool, operation, and safety gate.
 ## Safety model
 
 - One instance is pinned to one `DISCORD_GUILD_ID`.
-- An optional channel allowlist narrows access further.
+- An optional channel allowlist narrows ordinary channel-scoped operations.
 - Writes are off unless `DISCORD_ALLOW_WRITES=true`.
 - Destructive/admin mutations additionally require
   `DISCORD_ALLOW_DESTRUCTIVE_ADMIN=true`.
@@ -43,8 +43,10 @@ See [TOOLS.md](TOOLS.md) for every tool, operation, and safety gate.
 - Outgoing messages disable automatic `@everyone`, role, and user mention parsing.
 - Credentials stay in each operator's environment or macOS Keychain.
 
-These controls supplement Discord permissions; they do not replace them. Give
-the bot only the Discord role permissions it actually needs.
+Guild-wide administration tools are intentionally guild-wide; for example,
+listing roles or members is not filtered by a channel allowlist. These controls
+supplement Discord permissions rather than replacing them. Give the bot only
+the Discord role permissions it actually needs.
 
 ## Start here: macOS + Codex
 
@@ -213,7 +215,7 @@ local stdio server.
 | `DISCORD_BOT_TOKEN` | Non-Keychain option | — | Bot token supplied by the process environment |
 | `DISCORD_ALLOW_WRITES` | No | `false` | Enables messaging and other ordinary mutations |
 | `DISCORD_ALLOW_DESTRUCTIVE_ADMIN` | No | `false` | Enables admin/destructive and raw non-GET operations |
-| `DISCORD_ALLOWED_CHANNEL_IDS` | No | all guild channels | Comma-separated channel IDs |
+| `DISCORD_ALLOWED_CHANNEL_IDS` | No | all guild channels | Comma-separated IDs for ordinary channel-scoped tools |
 
 If `DISCORD_KEYCHAIN_SERVICE` is set, the Keychain token takes precedence over
 `DISCORD_BOT_TOKEN`.

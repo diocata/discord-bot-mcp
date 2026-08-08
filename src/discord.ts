@@ -51,7 +51,7 @@ export class DiscordClient {
       headers: {
         Authorization: `Bot ${this.config.token}`,
         "Content-Type": "application/json",
-        "User-Agent": "CirclesDiscordMCP/0.1",
+        "User-Agent": "DiscordBotMCP/1.0",
         ...(options.reason
           ? { "X-Audit-Log-Reason": encodeURIComponent(options.reason).slice(0, 512) }
           : {}),
