@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Discord bot setup visual checklist</title>
+  <desc id="desc">Create an application, customize its bot identity, install it into a server, copy the guild ID, and store the token locally.</desc>
+  <rect width="1000" height="360" rx="24" fill="#f8fafc"/>
+  <text x="500" y="55" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#0f172a">Discord setup checklist</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
+    <g transform="translate(35 100)"><circle cx="55" cy="55" r="45" fill="#5865f2"/><text x="55" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="white">1</text><text x="55" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Application</text><text x="55" y="160" text-anchor="middle" font-size="14" fill="#475569">New Application</text></g>
+    <path d="M150 155h55" stroke="#94a3b8" stroke-width="4"/>
+    <g transform="translate(205 100)"><circle cx="55" cy="55" r="45" fill="#5865f2"/><text x="55" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="white">2</text><text x="55" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Bot identity</text><text x="55" y="160" text-anchor="middle" font-size="14" fill="#475569">Name + avatar</text></g>
+    <path d="M320 155h55" stroke="#94a3b8" stroke-width="4"/>
+    <g transform="translate(375 100)"><circle cx="55" cy="55" r="45" fill="#5865f2"/><text x="55" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="white">3</text><text x="55" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">OAuth2</text><text x="55" y="160" text-anchor="middle" font-size="14" fill="#475569">Install in server</text></g>
+    <path d="M490 155h55" stroke="#94a3b8" stroke-width="4"/>
+    <g transform="translate(545 100)"><circle cx="55" cy="55" r="45" fill="#5865f2"/><text x="55" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="white">4</text><text x="55" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Server ID</text><text x="55" y="160" text-anchor="middle" font-size="14" fill="#475569">Developer Mode</text></g>
+    <path d="M660 155h55" stroke="#94a3b8" stroke-width="4"/>
+    <g transform="translate(715 100)"><circle cx="55" cy="55" r="45" fill="#5865f2"/><text x="55" y="65" text-anchor="middle" font-size="30" font-weight="700" fill="white">5</text><text x="55" y="135" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Bot token</text><text x="55" y="160" text-anchor="middle" font-size="14" fill="#475569">Store in Keychain</text></g>
+    <path d="M830 155h55" stroke="#94a3b8" stroke-width="4"/>
+    <g transform="translate(865 125)"><path d="M0 30l22 22L70 0" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><text x="35" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">Ready</text></g>
+  </g>
+  <rect x="120" y="300" width="760" height="36" rx="18" fill="#e0e7ff"/><text x="500" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="16" fill="#3730a3">The MCP always acts as the bot—not as your personal Discord account.</text>
+</svg>
