@@ -5,7 +5,21 @@ import type { DiscordClient } from "./discord.js";
 type AdminMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 
 const snowflake = z.string().regex(/^[0-9]+$/, "Expected a Discord snowflake ID");
-const dataSchema = z.unknown().optional().describe("Discord API JSON request body");
+// MCP clients may send this free-form field either as a JSON object or as a
+// JSON-encoded string. Parse the string form here, because the request body is
+// JSON.stringify-ed downstream and a string would otherwise be double-encoded,
+// reaching Discord as a quoted string rather than an object.
+export const dataSchema = z
+  .preprocess((value) => {
+    if (typeof value !== "string") return value;
+    try {
+      return JSON.parse(value) as unknown;
+    } catch {
+      return value;
+    }
+  }, z.unknown())
+  .optional()
+  .describe("Discord API JSON request body, as an object or a JSON-encoded string");
 const reasonSchema = z.string().max(512).optional().describe("Discord audit-log reason");
 
 function required(value: string | undefined, name: string): string {

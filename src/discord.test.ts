@@ -100,3 +100,22 @@ test("raw admin responses redact credential-like fields", async () => {
     nested: { secret: "[REDACTED]" },
   });
 });
+
+test("raw admin responses redact the token inside a webhook url", async () => {
+  const fetcher: typeof fetch = async () =>
+    Response.json({
+      id: "1538985430681391117",
+      name: "GitHub",
+      url: "https://discord.com/api/webhooks/1538985430681391117/s3cr3t-tok3n_value",
+    });
+  const client = new DiscordClient(
+    config({ allowWrites: true, allowDestructiveAdmin: true }),
+    fetcher,
+  );
+  const response = await client.adminRequest("GET", "/guilds/guild-1/webhooks");
+  assert.deepEqual(response, {
+    id: "1538985430681391117",
+    name: "GitHub",
+    url: "https://discord.com/api/webhooks/1538985430681391117/[REDACTED]",
+  });
+});

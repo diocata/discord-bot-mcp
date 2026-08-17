@@ -239,7 +239,16 @@ export class DiscordClient {
   }
 }
 
+// Webhook URLs embed the webhook token in the final path segment, so a response
+// can leak a live credential through a key that is not itself named like one —
+// Discord returns both `token` and `url` when a webhook is created. Redact the
+// token portion by value, keeping the webhook id, which is not sensitive.
+const WEBHOOK_URL_TOKEN = /(https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\/\d+\/)[\w-]+/gi;
+
 function redactSecrets(value: unknown): unknown {
+  if (typeof value === "string") {
+    return value.replace(WEBHOOK_URL_TOKEN, "$1[REDACTED]");
+  }
   if (Array.isArray(value)) {
     return value.map(redactSecrets);
   }
